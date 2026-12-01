@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belmont Hill Football Prospects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  LIVE DATA: this page reads the Google Sheet below every time it is opened.
+  Edit the sheet and refresh the page; no changes to this file are needed.
+  The sheet must stay shared as "Anyone with the link can view".
+*/
+:root{
+  --maroon:#7a1f2b; --maroon-dark:#561520; --ink:#1d1d1f; --muted:#5f6368;
+  --bg:#f4f2ef; --card:#ffffff; --line:#e4e0da; --gold:#b9975b; --green:#1e7a46;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+a{color:var(--maroon)}
+.hero{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));color:#fff;padding:48px 16px 40px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+.hero .wrap{padding:0}
+.eyebrow{font:600 13px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8d3b0}
+h1{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:clamp(32px,6vw,56px);line-height:1.05;margin:10px 0 14px;text-transform:uppercase;letter-spacing:.01em}
+.coach{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#f3e9ea}
+.coach a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 16px;min-width:120px}
+.stat b{display:block;font-family:Oswald,sans-serif;font-size:28px;line-height:1.1}
+.stat span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#e8d3b0}
+.controls{position:sticky;top:0;z-index:5;background:rgba(244,242,239,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0}
+.controls .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:999px;font:600 14px Inter,sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.search{flex:1;min-width:200px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font:15px Inter,sans-serif;background:#fff}
+.class-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}
+.class-head h2{font-family:Oswald,sans-serif;font-size:28px;margin:0;color:var(--maroon);text-transform:uppercase}
+.class-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.top{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:54px;height:54px;border-radius:12px;background:var(--maroon);color:#fff;display:grid;place-items:center;font:700 24px Oswald,sans-serif}
+.name{font:600 20px Oswald,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
+.pos{color:var(--muted);font-size:14px;font-weight:500}
+.badge{display:inline-block;margin-top:6px;background:#e6f3ec;color:var(--green);border:1px solid #bfe0cc;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.meas{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.meas div{padding:8px 10px;text-align:center}
+.meas div+div{border-left:1px solid var(--line)}
+.meas b{display:block;font:600 18px Oswald,sans-serif}
+.meas span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.comment{margin:0;font-size:14.5px}
+.interest{font-size:13px;color:var(--muted)}
+.interest b{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 13.5px Inter,sans-serif;padding:8px 12px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn.primary{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.btn:hover{filter:brightness(.95)}
+.status{text-align:center;color:var(--muted);padding:60px 16px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 16px 50px}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.stat{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Belmont Hill School Football</div>
+    <h1 id="title">College Prospects</h1>
+    <div class="coach" id="coach"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<nav class="controls">
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="search" type="search" placeholder="Search name, position, school…" aria-label="Search prospects">
+  </div>
+</nav>
+
+<main class="wrap" id="main"><div class="status">Loading prospects…</div></main>
+<footer id="foot"></footer>
+
+<script>
+// ===== Settings =====
+const SHEET_ID = '1G4V7Shg_OvJ08oda9WH9KkB3UjJ5mpJ0ep2XgQ7z-2M';
+const SHEET_GID = '1921899612'; // the "'27" tab
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+// Backup route for embeds (e.g. Google Sites) that block normal downloads:
+const JSONP_URL = cb => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=responseHandler:${cb}&headers=0&gid=${SHEET_GID}&_=${Date.now()}`;
+// Used only if the backup route drops these cells:
+const FALLBACK_COACH = {name:'Frank Roche', contact:'781-315-5026, roche@belmonthill.org'};
+const DEFAULT_COLS = ['', '#','HT','WT','POS','GPA','CELL #','HUDL LINK','X HANDLE','COMMENT ON PLAYER','LEVEL OF INTEREST'];
+
+// ===== Helpers =====
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}
+    else if(c!=='\r') f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.map(r=>r.map(v=>v.trim()));
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u)?u:'';
+const isYear=v=>/^20\d\d$/.test(v);
+const cleanHt=h=>h.replace(/''/g,'"').replace(/\s+/g,'');
+
+// ===== Turn sheet rows into data =====
+function interpret(rows){
+  let coach={name:'',contact:''}, cols=null, classes=[], cur=null;
+  for(const r of rows){
+    const a=r[0]||'';
+    if(/^head coach/i.test(a)){ coach.name=r[1]||''; continue }
+    if(/^contact/i.test(a)){ coach.contact=r[1]||''; continue }
+    if(isYear(a)){
+      // A class row. If it also carries column headers, learn them.
+      if(r.slice(1).some(v=>v)){
+        cols={};
+        r.forEach((v,i)=>{ if(i>0&&v) cols[v.toUpperCase()]=i });
+        DEFAULT_COLS.forEach((k,i)=>{ if(k && cols[k]==null && !r[i]) cols[k]=i });
+        cols._last=Math.max(...Object.values(cols));
+      }
+      cur={year:a,players:[]}; classes.push(cur); continue;
+    }
+    if(!cur||!a||!cols) continue;
+    const g=k=>{const i=cols[k];return i==null?'':(r[i]||'')};
+    const extras=r.slice(cols._last+1).filter(Boolean);
+    cur.players.push({
+      name:a, num:g('#'), ht:g('HT'), wt:g('WT'), pos:g('POS'), gpa:g('GPA'),
+      cell:g('CELL #'), hudl:g('HUDL LINK'), x:g('X HANDLE'),
+      comment:g('COMMENT ON PLAYER'), interest:g('LEVEL OF INTEREST'),
+      status:extras.join(' · ')
+    });
+  }
+  if(!coach.name) coach.name=FALLBACK_COACH.name;
+  if(!coach.contact) coach.contact=FALLBACK_COACH.contact;
+  return {coach, classes:classes.filter(c=>c.players.length)};
+}
+
+// ===== Render =====
+let DATA=null, activeYear='all';
+const committed=p=>/commit/i.test(p.status);
+
+function renderHeader(){
+  const {coach,classes}=DATA;
+  const parts=coach.contact.split(',').map(s=>s.trim()).filter(Boolean);
+  const phone=parts.find(p=>/\d{3}.*\d{4}/.test(p)&&!p.includes('@'));
+  const email=parts.find(p=>p.includes('@'));
+  document.getElementById('coach').innerHTML=
+    (coach.name?`<span>Head Coach <strong>${esc(coach.name)}</strong></span>`:'')+
+    (phone?`<a href="tel:${esc(phone.replace(/[^\d+]/g,''))}">${esc(phone)}</a>`:'')+
+    (email?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:'');
+  const all=classes.flatMap(c=>c.players);
+  const stats=[[all.length,'Prospects'],[all.filter(committed).length,'Committed'],[classes.length,'Classes']];
+  document.getElementById('stats').innerHTML=stats.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  const tabs=[['all','All'],...classes.map(c=>[c.year,'Class of '+c.year])];
+  const t=document.getElementById('tabs');
+  t.innerHTML=tabs.map(([k,l])=>`<button class="tab" data-k="${esc(k)}" aria-pressed="${k===activeYear}">${esc(l)}</button>`).join('');
+  t.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;activeYear=b.dataset.k;renderHeader();renderBody()};
+}
+
+function card(p){
+  const hudl=safeUrl(p.hudl), x=safeUrl(p.x);
+  const handle=x?'@'+x.replace(/\/+$/,'').split('/').pop():'';
+  const tel=p.cell.replace(/[^\d+]/g,'');
+  return `<article class="card">
+    <div class="top">
+      ${p.num?`<div class="num">${esc(p.num)}</div>`:''}
+      <div>
+        <h3 class="name">${esc(p.name)}</h3>
+        <div class="pos">${esc(p.pos)}</div>
+        ${p.status?`<span class="badge">${esc(p.status)}</span>`:''}
+      </div>
+    </div>
+    <div class="meas">
+      <div><b>${esc(cleanHt(p.ht)||'—')}</b><span>Height</span></div>
+      <div><b>${esc(p.wt||'—')}</b><span>Weight</span></div>
+      <div><b>${esc(p.gpa||'—')}</b><span>GPA</span></div>
+    </div>
+    ${p.comment?`<p class="comment">${esc(p.comment)}</p>`:''}
+    ${p.interest?`<div class="interest">Level of interest: <b>${esc(p.interest)}</b></div>`:''}
+    <div class="links">
+      ${hudl?`<a class="btn primary" href="${esc(hudl)}" target="_blank" rel="noopener">▶ Hudl film</a>`:''}
+      ${x?`<a class="btn" href="${esc(x)}" target="_blank" rel="noopener">𝕏 ${esc(handle)}</a>`:''}
+      ${tel?`<a class="btn" href="tel:${esc(tel)}">☎ ${esc(p.cell)}</a>`:''}
+    </div>
+  </article>`;
+}
+
+function renderBody(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const match=p=>!q||Object.values(p).join(' ').toLowerCase().includes(q);
+  const html=DATA.classes
+    .filter(c=>activeYear==='all'||c.year===activeYear)
+    .map(c=>{const ps=c.players.filter(match);if(!ps.length)return'';
+      return `<section><div class="class-head"><h2>Class of ${esc(c.year)}</h2><small>${ps.length} player${ps.length>1?'s':''}</small></div>
+      <div class="grid">${ps.map(card).join('')}</div></section>`}).join('');
+  document.getElementById('main').innerHTML=html||'<div class="status">No players match your search.</div>';
+}
+
+async function getCSVRows(){
+  const r=await fetch(CSV_URL,{cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return parseCSV(await r.text());
+}
+function getJSONPRows(){
+  return new Promise((resolve,reject)=>{
+    const cb='bhSheet'+Date.now();
+    const s=document.createElement('script');
+    const timer=setTimeout(()=>{cleanup();reject(new Error('timeout'))},15000);
+    function cleanup(){clearTimeout(timer);delete window[cb];s.remove()}
+    window[cb]=d=>{
+      cleanup();
+      if(!d||d.status==='error'||!d.table) return reject(new Error('sheet error'));
+      resolve(d.table.rows.map(row=>(row.c||[]).map(c=>c==null?'':String(c.f??c.v??'').trim())));
+    };
+    s.onerror=()=>{cleanup();reject(new Error('script blocked'))};
+    s.src=JSONP_URL(cb);
+    document.head.appendChild(s);
+  });
+}
+async function load(){
+  try{
+    let rows;
+    try{ rows=await getCSVRows() }catch(e){ rows=await getJSONPRows() }
+    DATA=interpret(rows);
+    if(!DATA.classes.length) throw new Error('No players found');
+    renderHeader(); renderBody();
+    document.getElementById('foot').textContent='Live from the Belmont Hill prospect sheet · loaded '+new Date().toLocaleString();
+  }catch(e){
+    document.getElementById('main').innerHTML='<div class="status">Couldn’t load the prospect list right now. Please refresh, or contact the coaching staff directly.</div>';
+    console.error(e);
+  }
+}
+document.getElementById('search').addEventListener('input',()=>DATA&&renderBody());
+load();
+</script>
+</body>
+</html>
